@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Capy Mart: Scan it. Ring it. Race it!</title>
+  <meta name="description" content="A supermarket checkout game for families. Scan the groceries, type the produce codes, make change and run the card reader, then race each other to check out the customer fastest. Free in your browser on phone, tablet and computer, from Tiny Mana Studios." />
+  <meta name="theme-color" content="#3d1a52" />
+  <meta property="og:title" content="Capy Mart" />
+  <meta property="og:description" content="Scan it. Ring it. Race it! A supermarket checkout game from the Capy Club, free in your browser." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav" id="top">
+    <a class="nav-brand" href="#top" aria-label="Capy Mart home"><img src="assets/logo.webp" alt="" width="96" height="63" /></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how">How to play</a>
+      <a href="#race">Race</a>
+      <a href="#levels">Levels</a>
+      <a href="#crew">Shoppers</a>
+      <a href="#codes">Produce codes</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#devnotes">Dev notes</a>
+    </nav>
+    <a class="btn btn-mango btn-sm" href="play/">Play now</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><img src="assets/hero.webp" alt="" /></div>
+    <div class="hero-inner">
+      <img class="hero-logo" src="assets/logo.webp" alt="Capy Mart" width="900" height="590" />
+      <p class="tagline">Scan it. Ring it. Race it!</p>
+      <p class="lede">The busiest little supermarket on the island needs a cashier. Beep the groceries, type the codes on the fruit stickers, count out the change and run the card reader. Then grab a friend and race: everyone checks out the same customer, and the fastest cashier wins.</p>
+      <div class="hero-cta">
+        <a class="btn btn-mango" href="play/">▶ Play now</a>
+        <button class="btn btn-lime" id="play-here" type="button">Play here</button>
+      </div>
+      <p class="hero-meta"><span class="pill">Free · phone, tablet and computer</span><span id="latest-version" class="latest"></span></p>
+    </div>
+  </section>
+
+  <section class="play-panel" id="play" hidden>
+    <div class="play-head">
+      <h2>The store is open</h2>
+      <div class="play-actions">
+        <button class="btn btn-lime btn-sm" id="fullscreen" type="button">⛶ Full screen</button>
+        <button class="btn btn-lime btn-sm" id="close-game" type="button">✕ Close</button>
+      </div>
+    </div>
+    <div class="game-frame"></div>
+    <p class="fineprint">Tap or click everything. On a keyboard: type codes with the number keys, <kbd>Enter</kbd> to ring them up, <kbd>T</kbd> for TOTAL.</p>
+  </section>
+
+  <section class="steps-sec" id="how">
+    <div class="section-head">
+      <span class="eyebrow">How to play</span>
+      <h2>Ring up the customer</h2>
+      <p class="section-lede">A real checkout, one big tap at a time. Every customer brings a different cart and pays a different way.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <img src="assets/shot-scan.webp" alt="The conveyor belt with apples, banana chips, an orange, carrots, bananas and Capy Crunch cereal" loading="lazy" width="390" height="844" />
+        <span class="step-n">1</span>
+        <h3>Scan it</h3>
+        <p>Tap each item on the belt. Beep! Packaged things go straight onto the receipt.</p>
+      </li>
+      <li class="step">
+        <img src="assets/shot-code.webp" alt="Gala apples on the scale reading 1.78 pounds, with sticker code 4133 and a number keypad" loading="lazy" width="390" height="844" />
+        <span class="step-n">2</span>
+        <h3>Type the code</h3>
+        <p>Fruit and veggies go on the scale. Type the 4-digit code from the sticker. They're real grocery codes: bananas are 4011!</p>
+      </li>
+      <li class="step">
+        <img src="assets/shot-count.webp" alt="Two limes on the scale and the question: how many limes?" loading="lazy" width="390" height="844" />
+        <span class="step-n">3</span>
+        <h3>Count them</h3>
+        <p>Sold by the piece? Count how many are on the scale and type the number.</p>
+      </li>
+      <li class="step">
+        <img src="assets/shot-change.webp" alt="The cash drawer: $4.73 change due, counted out as four one-dollar bills, two quarters, two dimes and three pennies" loading="lazy" width="390" height="844" />
+        <span class="step-n">4</span>
+        <h3>Make change</h3>
+        <p>Paying cash? Take their money, then tap bills and coins out of the drawer until it's just right.</p>
+      </li>
+      <li class="step">
+        <img src="assets/shot-cashback.webp" alt="A card payment with twenty dollars cash back being counted out" loading="lazy" width="390" height="844" />
+        <span class="step-n">5</span>
+        <h3>Run the card</h3>
+        <p>Paying by card? Put it in the reader, listen for "cash back, please!", wait for the secret PIN, and count out their cash.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="race" id="race">
+    <div class="section-head">
+      <span class="eyebrow">Multiplayer</span>
+      <h2>Who's the fastest cashier?</h2>
+      <p class="section-lede">Everyone gets the very same customer and the very same cart. Fastest checkout wins the round. Slip up (a wrong code, the wrong change, TOTAL too early) and seconds get added to your time.</p>
+    </div>
+    <div class="race-grid">
+      <img class="race-main" src="assets/shot-race.webp" alt="A race on an iPad: the checkout with Hibi's progress bar along the top, already two items ahead" loading="lazy" width="1400" height="919" />
+      <div class="race-side">
+        <div class="mode-card mango">
+          <b>⚡ Race at the same time</b>
+          <span>Each player on their own phone or tablet. Make a room, read out the 4-letter code, and a 3-2-1 countdown starts everyone together. You can see everyone's progress while you race.</span>
+        </div>
+        <div class="mode-card sky">
+          <b>📱 Take turns</b>
+          <span>Only one device? Pass it around. Everyone checks out the same customer in turn and the clock decides.</span>
+        </div>
+        <ul class="ticks">
+          <li><b>Pick your own level.</b> Grown-ups on Hard, kids on Easy: a fair race for the whole family.</li>
+          <li><b>1 round, best of 3 or best of 5.</b> Up to 4 cashiers.</li>
+          <li><b>No accounts, no chat.</b> Just a room code.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="levels-sec" id="levels">
+    <div class="section-head">
+      <span class="eyebrow">Levels</span>
+      <h2>From first shop to head cashier</h2>
+    </div>
+    <div class="levels">
+      <article class="level easy">
+        <h3>Little Helper</h3>
+        <span class="lv-badge">Easy</span>
+        <ul>
+          <li>3 or 4 items</li>
+          <li>Whole-dollar prices, no coins</li>
+          <li>Codes on every sticker</li>
+          <li>The register shows the change</li>
+        </ul>
+      </article>
+      <article class="level normal">
+        <h3>Cashier</h3>
+        <span class="lv-badge">Normal</span>
+        <ul>
+          <li>5 to 7 items</li>
+          <li>Dollars and cents</li>
+          <li>Fruit weighed by the pound</li>
+          <li>The register shows the change</li>
+        </ul>
+      </article>
+      <article class="level hard">
+        <h3>Head Cashier</h3>
+        <span class="lv-badge">Hard</span>
+        <ul>
+          <li>7 to 9 items</li>
+          <li>Blank stickers: look codes up in the code book</li>
+          <li>Work out the change yourself</li>
+          <li>Up to $40 cash back</li>
+        </ul>
+      </article>
+    </div>
+    <div class="solo">
+      <img src="assets/storefront.webp" alt="Capy holds the door of Capy Mart open while Hibi pushes a cart full of fruit and Pip carries an orange" loading="lazy" width="1280" height="720" />
+      <div>
+        <span class="eyebrow">Open Shop</span>
+        <h3>Play on your own</h3>
+        <p><b>Practice</b> has no clock at all: check out customers at your own pace with a friendly tip after every slip. <b>Beat the Clock</b> lines up three customers in a row and saves your best time for each level.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="crew" id="crew">
+    <div class="section-head">
+      <span class="eyebrow">The shoppers</span>
+      <h2>Pick your cashier</h2>
+      <p class="section-lede">Capy and the crew from the Capy Club. Pick one to be you; the rest will turn up in your line with full carts.</p>
+    </div>
+    <div class="crew-grid" id="crew-list"></div>
+  </section>
+
+  <section class="codes" id="codes">
+    <div class="section-head">
+      <span class="eyebrow">Produce codes</span>
+      <h2>Learn the real codes</h2>
+      <p class="section-lede">These are the same PLU codes on stickers at your grocery store. Next time you shop, look for 4011 on the bananas!</p>
+    </div>
+    <div class="code-grid" id="code-list"></div>
+  </section>
+
+  <section class="phones">
+    <div class="section-head">
+      <span class="eyebrow">Phones and tablets</span>
+      <h2>Made for little hands</h2>
+      <p class="section-lede">Big buttons, a picture for everything, a tip on every screen and no reading needed to tell a $5 from a $20. Upright or sideways. Add it to your home screen and it opens full screen like an app.</p>
+    </div>
+    <div class="phone-row">
+      <img src="assets/shot-title.webp" alt="The Capy Mart title screen with Open Shop, Multiplayer and Settings" loading="lazy" width="390" height="844" />
+      <img src="assets/shot-lobby.webp" alt="A race room with the code and two cashiers, one on Hard and one on Easy" loading="lazy" width="390" height="844" />
+    </div>
+  </section>
+
+  <section class="roadmap" id="roadmap">
+    <div class="section-head">
+      <span class="eyebrow">Coming up</span>
+      <h2>Roadmap</h2>
+    </div>
+    <div class="road">
+      <div class="lane done">
+        <h3>Out now</h3>
+        <ul>
+          <li>Scanning, produce codes, the scale and counting</li>
+          <li>Cash and change, card reader and cash back</li>
+          <li>Practice and Beat the Clock</li>
+          <li>Races: take turns, or at the same time with a room code</li>
+          <li>Three levels, 30 groceries, 8 shoppers</li>
+          <li>Full screen from your home screen</li>
+        </ul>
+      </div>
+      <div class="lane next">
+        <h3>Next</h3>
+        <ul>
+          <li>Pretend play: one of you shops, the other is the cashier</li>
+          <li>Bagging the groceries</li>
+          <li>Capy Mart music</li>
+        </ul>
+      </div>
+      <div class="lane later">
+        <h3>Later</h3>
+        <ul>
+          <li>Coupons and sale stickers</li>
+          <li>A rush-hour line of customers</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="devnotes" id="devnotes">
+    <div class="section-head">
+      <span class="eyebrow">What changed</span>
+      <h2>Dev notes</h2>
+    </div>
+    <div class="note-filters" role="group" aria-label="Filter notes">
+      <button class="chip on" data-tag="all" type="button">All</button>
+      <button class="chip" data-tag="new" type="button">New</button>
+      <button class="chip" data-tag="improved" type="button">Improved</button>
+      <button class="chip" data-tag="fixed" type="button">Fixed</button>
+    </div>
+    <div id="notes" class="notes"><p class="fineprint">Loading…</p></div>
+  </section>
+
+  <section class="final-cta">
+    <div class="final-bg" aria-hidden="true"><img src="assets/chase.webp" alt="" loading="lazy" /></div>
+    <div class="final-inner">
+      <h2>Lane 1 is open!</h2>
+      <a class="btn btn-mango" href="play/">▶ Play Capy Mart</a>
+      <p class="fineprint">Tip: on a phone or tablet, add it to your home screen and it opens full screen like an app.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <img src="assets/tinymana.webp" alt="Tiny Mana Studios" width="1200" height="307" />
+    <p>© 2026 Tiny Mana Studios. Capy Mart is an original game; all characters and art are our own. A Capy Club game.</p>
+    <p class="fineprint">No ads, no accounts, nothing to buy with real money, and the money in the game is pretend. Best times are saved on your own device. Race rooms keep nothing once you leave: no names, no emails, no chat.</p>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

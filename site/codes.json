@@ -1,0 +1,98 @@
+[
+ {
+  "id": "bananas",
+  "name": "Bananas",
+  "plu": "4011",
+  "unit": "lb"
+ },
+ {
+  "id": "apples",
+  "name": "Gala Apples",
+  "plu": "4133",
+  "unit": "lb"
+ },
+ {
+  "id": "grapes",
+  "name": "Red Grapes",
+  "plu": "4023",
+  "unit": "lb"
+ },
+ {
+  "id": "tomatoes",
+  "name": "Tomatoes",
+  "plu": "4664",
+  "unit": "lb"
+ },
+ {
+  "id": "carrots",
+  "name": "Carrots",
+  "plu": "4562",
+  "unit": "lb"
+ },
+ {
+  "id": "orange",
+  "name": "Navel Orange",
+  "plu": "4012",
+  "unit": "each"
+ },
+ {
+  "id": "lemon",
+  "name": "Lemon",
+  "plu": "4053",
+  "unit": "each"
+ },
+ {
+  "id": "lime",
+  "name": "Lime",
+  "plu": "4048",
+  "unit": "each"
+ },
+ {
+  "id": "avocado",
+  "name": "Avocado",
+  "plu": "4046",
+  "unit": "each"
+ },
+ {
+  "id": "pineapple",
+  "name": "Pineapple",
+  "plu": "4430",
+  "unit": "each"
+ },
+ {
+  "id": "mango",
+  "name": "Mango",
+  "plu": "4959",
+  "unit": "each"
+ },
+ {
+  "id": "watermelon",
+  "name": "Watermelon",
+  "plu": "4032",
+  "unit": "each"
+ },
+ {
+  "id": "dragonfruit",
+  "name": "Dragon Fruit",
+  "plu": "3040",
+  "unit": "each"
+ },
+ {
+  "id": "coconut",
+  "name": "Coconut",
+  "plu": "4261",
+  "unit": "each"
+ },
+ {
+  "id": "kiwi",
+  "name": "Kiwi",
+  "plu": "4030",
+  "unit": "each"
+ },
+ {
+  "id": "corn",
+  "name": "Sweet Corn",
+  "plu": "4078",
+  "unit": "each"
+ }
+]

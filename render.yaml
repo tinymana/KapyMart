@@ -1,0 +1,19 @@
+# Render Blueprint for the Capy Mart race room server.
+# render.com → New → Blueprint → pick this repo. Free plan sleeps after 15 idle minutes
+# (the first racer then waits up to a minute for it to wake).
+services:
+  - type: web
+    name: capymart-rooms
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build:server
+    startCommand: npm run start:server
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ALLOWED_ORIGINS
+        value: https://tinymana.github.io

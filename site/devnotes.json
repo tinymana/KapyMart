@@ -1,0 +1,18 @@
+{
+  "_howto": "Newest first. Add an entry at the top each time you push an update; the website reads this file. tag: new | improved | fixed. Written for players, not developers.",
+  "notes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-20",
+      "title": "Capy Mart opens!",
+      "items": [
+        { "tag": "new", "text": "Check out customers at Capy Mart: scan the groceries, weigh the fruit, type the real produce codes and count how many." },
+        { "tag": "new", "text": "Take cash and count out change from the drawer, or run the card reader with cash back." },
+        { "tag": "new", "text": "Three levels: Little Helper (whole dollars), Cashier (dollars and cents) and Head Cashier (look up the codes and work out the change yourself)." },
+        { "tag": "new", "text": "Open Shop: Practice with no clock, or Beat the Clock with three customers in a row and a best time for each level." },
+        { "tag": "new", "text": "Multiplayer races: everyone checks out the same customer and the fastest cashier wins. Take turns on one device, or race at the same time on your own phones and tablets with a 4-letter room code." },
+        { "tag": "new", "text": "Eight shoppers including Capy, Hibi and Pip, plus Dottie, Shelly and Bun-Bun visiting from Capy Café." }
+      ]
+    }
+  ]
+}
