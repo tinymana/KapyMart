@@ -40,7 +40,17 @@ class Audio {
   private ctx: AudioContext | null = null;
   private unlocked = false;
   private buffers = new Map<string, AudioBuffer>();
+  private unlockListeners = new Set<() => void>();
   muted = false;
+
+  /** The shared AudioContext (music plays through it too), once unlocked by a tap. */
+  context(): AudioContext | null {
+    return this.ctx;
+  }
+
+  onUnlock(fn: () => void) {
+    this.unlockListeners.add(fn);
+  }
 
   constructor() {
     try {
@@ -78,6 +88,7 @@ class Audio {
     } catch {
       /* audio is best-effort */
     }
+    this.unlockListeners.forEach((f) => f());
   }
 
   private async load() {

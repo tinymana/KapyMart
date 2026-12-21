@@ -22,6 +22,7 @@ import { LEVELS, type Customer } from '../shared/customer';
 import { DRAWER, fmt, pieceLabel, sum } from '../shared/money';
 import { barcode, cardArt, cluster, countRow, moneyArt, productArt, receiptArt } from './art';
 import { audio } from './audio';
+import { music } from './music';
 import { haptic } from './mobile';
 import { formatTime } from './save';
 import { asset, esc, patch } from './util';
@@ -81,7 +82,8 @@ export class Register {
           <span class="hud-title">${esc(opts.title)}</span>
           ${opts.mode === 'practice' ? '' : '<span class="clock" aria-live="off">0:00.0</span><span class="pen"></span>'}
         </div>
-        <button class="hud-btn" data-act="sound" aria-label="Sound on or off">${audio.muted ? '🔇' : '🔊'}</button>
+        <button class="hud-btn${music.on ? '' : ' off'}" data-act="music" aria-label="Music on or off">🎵</button>
+        <button class="hud-btn" data-act="sound" aria-label="Sound effects on or off">${audio.muted ? '🔇' : '🔊'}</button>
       </header>
       <div class="racers" hidden></div>
       <div class="play-body">
@@ -168,6 +170,10 @@ export class Register {
       case 'sound':
         audio.setMuted(!audio.muted);
         t.textContent = audio.muted ? '🔇' : '🔊';
+        return;
+      case 'music':
+        music.setEnabled(!music.on);
+        t.classList.toggle('off', !music.on);
         return;
       case 'book':
         this.bookOpen = true;

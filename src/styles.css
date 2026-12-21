@@ -1150,6 +1150,11 @@ h3 {
   padding: 0;
 }
 
+.hud-btn.off {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
 .hud-mid {
   flex: 1;
   display: flex;

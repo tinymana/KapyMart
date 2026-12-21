@@ -32,6 +32,14 @@ Everything else (groceries, bills and coins, card, card reader, receipt, barcode
 | `receipt` | Receipt printer whirring for one second and a paper tear |
 | `countdown` | Arcade countdown beep for 3-2-1, and a bigger GO horn |
 
-### Music (not in yet)
+### Music
 
-Capy Café's songs are Café-themed, so Capy Mart has no music yet. A Suno prompt to start from: "upbeat tropical supermarket bop, steel drums, ukulele, bouncy bass, playful kids game music, instrumental, 120 bpm, loopable".
+Three instrumental tracks made with ElevenLabs Music (model `eleven_music_v2_5`, 90 seconds each) on the "Capy Mart music" flow in the studio's ElevenLabs workspace, then loudness-matched with ffmpeg (`loudnorm` to -16 LUFS, short fade in and out so they loop smoothly) into `public/music/`:
+
+| File | Plays on | Prompt |
+| --- | --- | --- |
+| `theme.mp3` | Title screen | Bright, cheerful tropical pop: steel drums and ukulele trading a catchy melody, marimba, bouncy bass, light hand percussion, ~112 bpm |
+| `lobby.mp3` | Menus, race rooms, results, Practice | Relaxed island lounge: nylon guitar, ukulele, vibraphone, light bossa nova groove, ~96 bpm |
+| `checkout.mp3` | Countdowns, races and Beat the Clock | Upbeat game-show tropical funk: driving drums, slap bass, steel drum and marimba riffs, brass stabs, cowbell, ~128 bpm |
+
+`src/music.ts` cross-fades between them. Players switch music off with the 🎵 button during a checkout or in Settings (remembered on the device).

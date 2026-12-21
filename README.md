@@ -67,4 +67,4 @@ tests/    Vitest   ·   e2e/   Playwright
 
 A race is fair because nothing about the customer travels over the network: the server hands every racer the same **seed**, and each device builds the identical cart and payment from it (`makeCustomer(seed, level)`). Each device times its own checkout from GO to receipt and reports it with its slips; the server keeps the room, the score and the rounds. A racer who drops keeps playing offline, and their finish time is re-sent when they reconnect. Rooms have 4-letter codes with no I, L or O, no accounts and no chat.
 
-Art and sound credits: [docs/ASSETS.md](docs/ASSETS.md).
+Music: three ElevenLabs Music tracks (title theme, menus, checkout race) in `public/music/`. Art, sound and music credits: [docs/ASSETS.md](docs/ASSETS.md).

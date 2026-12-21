@@ -6,6 +6,7 @@ import { LEVELS, LEVEL_IDS, makeCustomer, type Level } from '../shared/customer'
 import { ROUND_CHOICES, normalizeCode, scoreOf, type Finish, type RoomView } from '../shared/protocol';
 import { cartIcon, gearIcon, peopleIcon, productArt, cardArt, moneyArt, receiptArt } from './art';
 import { audio } from './audio';
+import { music, type Track } from './music';
 import { resolveRoomServer } from './config';
 import { awake, dismissHomeTip, homeTipWanted, install, installTouchGuards, isIos } from './mobile';
 import { RaceClient, type NetStatus } from './net';
@@ -93,13 +94,22 @@ export class App {
     this.clearTimers();
     document.documentElement.classList.remove('locked');
     this.root.innerHTML = `<div class="screen ${cls}">${html}</div>`;
+    music.want(this.trackFor(cls));
     this.screen = this.root.firstElementChild as HTMLElement;
     this.handlers = handlers;
     this.screen.querySelector<HTMLElement>('h1, h2')?.setAttribute('tabindex', '-1');
     window.scrollTo(0, 0);
   }
 
+  /** Title gets the theme, a countdown starts the checkout music, everything else is the lounge tune. */
+  private trackFor(cls: string): Track {
+    if (cls === 'title') return 'theme';
+    if (cls === 'countdown') return 'checkout';
+    return 'lobby';
+  }
+
   private playRegister(opts: ConstructorParameters<typeof Register>[1]) {
+    music.want(opts.mode === 'practice' ? 'lobby' : 'checkout');
     this.stopRegister();
     this.clearTimers();
     document.documentElement.classList.add('locked');
@@ -876,7 +886,8 @@ export class App {
       'menu settings',
       `<header class="menu-head">${this.back()}<h2>Settings</h2></header>
       <div class="menu-body">
-        <button class="toggle${audio.muted ? '' : ' on'}" data-go="sound" role="switch" aria-checked="${!audio.muted}"><span>🔊 Sound and buzzes</span><i></i></button>
+        <button class="toggle${music.on ? ' on' : ''}" data-go="music" role="switch" aria-checked="${music.on}"><span>🎵 Music</span><i></i></button>
+        <button class="toggle${audio.muted ? '' : ' on'}" data-go="sound" role="switch" aria-checked="${!audio.muted}"><span>🔊 Sound effects and buzzes</span><i></i></button>
         <h3>Your cashier</h3>
         ${this.avatarPicker(s.avatar)}
         <h3>Your level</h3>
@@ -893,6 +904,10 @@ export class App {
         back: () => this.title(),
         sound: () => {
           audio.setMuted(!audio.muted);
+          this.settings();
+        },
+        music: () => {
+          music.setEnabled(!music.on);
           this.settings();
         },
         pick: (el) => {

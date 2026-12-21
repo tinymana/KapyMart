@@ -1,7 +1,7 @@
 {
   "name": "capy-mart",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Capy Mart — race to check out the customer. A supermarket checkout game from the Capy Club.",
   "type": "module",
   "engines": {
