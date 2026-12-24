@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const notes = JSON.parse(readFileSync('site/devnotes.json', 'utf8')).notes as { version: string }[];
 
 test('website: sections, codes, crew and dev notes load; Play opens the game', async ({ page }) => {
   await page.goto('/');
@@ -6,7 +9,7 @@ test('website: sections, codes, crew and dev notes load; Play opens the game', a
   await expect(page.locator('#code-list .code')).toHaveCount(16);
   await expect(page.locator('#code-list')).toContainText('4011');
   await expect(page.locator('#crew-list figure')).toHaveCount(8);
-  await expect(page.locator("#notes .note")).toHaveCount(2);
+  await expect(page.locator("#notes .note")).toHaveCount(notes.length);
   // Lazy images (screenshots, produce drawings, art) all load once scrolled to.
   for (const sel of ['.step img', '.race-main', '.solo img', '#crew-list img', '#code-list img', '.phone-row img', '.final-bg img']) {
     const img = page.locator(sel).first();

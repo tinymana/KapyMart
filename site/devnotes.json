@@ -2,6 +2,25 @@
   "_howto": "Newest first. Add an entry at the top each time you push an update; the website reads this file. tag: new | improved | fixed. Written for players, not developers.",
   "notes": [
     {
+      "version": "0.2.1",
+      "date": "2026-12-24",
+      "title": "Made for iPad",
+      "items": [
+        {
+          "tag": "improved",
+          "text": "Much bigger buttons on iPad, made for small hands."
+        },
+        {
+          "tag": "improved",
+          "text": "Hold your iPad sideways and the keypad fills the whole panel."
+        },
+        {
+          "tag": "fixed",
+          "text": "Beat the Clock is easy to read again, and it fits on an iPad mini."
+        }
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-20",
       "title": "Music!",

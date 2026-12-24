@@ -2448,3 +2448,152 @@ h3 {
     transition: none !important;
   }
 }
+
+/* The Beat the Clock button shares a class name with the race clock; keep its words readable. */
+.mode-btn.clock {
+  padding: 14px 16px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+}
+
+/* iPad first: most players are kids on an iPad, so everything you tap is at least 60px there. */
+@media (pointer: coarse) and (min-width: 700px) and (min-height: 560px) {
+  .hud {
+    height: 72px;
+    padding: 4px 14px;
+  }
+  .hud-btn,
+  .back-btn {
+    width: 62px;
+    height: 62px;
+    font-size: 1.6rem;
+  }
+  .back-btn {
+    font-size: 2.4rem;
+  }
+  .hud-title {
+    font-size: 1.4rem;
+  }
+  .link-btn,
+  .book-btn {
+    min-height: 60px;
+    font-size: 1.15rem;
+  }
+  .keypad-side .link-btn {
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    background: var(--paper);
+    box-shadow: 0 3px 0 var(--ink);
+    text-decoration: none;
+  }
+  .seg-opt {
+    min-height: 60px;
+    min-width: 72px;
+    padding: 4px 18px;
+    font-size: 1.1rem;
+  }
+  .hot-row .x {
+    min-height: 60px;
+    width: 60px;
+  }
+  .av-cycle .av {
+    width: 64px;
+    height: 64px;
+  }
+  .add,
+  .drawer-actions > button,
+  .menu-body > button {
+    min-height: 64px;
+  }
+  .menu-body {
+    max-width: 760px;
+  }
+  .reader {
+    width: 360px;
+  }
+  .cb-btn {
+    min-height: 70px;
+    font-size: 1.7rem;
+  }
+  .rs-big {
+    font-size: 1.9rem;
+  }
+}
+
+/* Held sideways: the keypad and drawer fill the panel instead of hugging the top of it. */
+@media (pointer: coarse) and (min-width: 700px) and (min-height: 560px) and (orientation: landscape) {
+  .scale-panel {
+    flex: 1 0 auto;
+    align-content: stretch;
+    align-items: stretch;
+  }
+  .drawer-panel {
+    flex: 1 0 auto;
+    align-content: center;
+    gap: 16px;
+  }
+  .scale {
+    grid-template-rows: 1fr auto auto;
+    padding: 18px;
+  }
+  .scale-item svg {
+    transform: scale(1.5);
+    margin: 16px;
+  }
+  .scale-name,
+  .scale-read {
+    font-size: 1.6rem;
+  }
+  .keypad-side {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .keypad {
+    grid-auto-rows: minmax(60px, 1fr);
+    gap: 12px;
+  }
+  .key {
+    font-size: 2.3rem;
+  }
+  .key.enter {
+    font-size: 1.6rem;
+  }
+  .belt {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .tile {
+    min-height: 160px;
+  }
+  .tile-art svg,
+  .tile-art .cluster {
+    transform: scale(1.3);
+  }
+  .tile-name {
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+  .drawer-slot {
+    min-height: 92px;
+  }
+  .drawer-slot svg {
+    transform: scale(1.25);
+  }
+  .tray {
+    min-height: 110px;
+  }
+  .pay-btns .big-btn {
+    min-height: 160px;
+    font-size: 2.2rem;
+  }
+  .menu-body {
+    max-width: 1000px;
+  }
+  .av-pick {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .mode-btns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
